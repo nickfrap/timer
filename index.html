@@ -1,0 +1,170 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Nick ❤️ Emily">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <title>Nick ❤️ Emily Countdown</title>
+  <style>
+    :root{
+      --bg:#020617; --card:rgba(15,23,42,.72); --text:#fff;
+      --muted:rgba(255,255,255,.72); --accent:#fb7185; --accent2:#fda4af;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--text)}
+    body{
+      min-height:100vh; min-height:100dvh; display:flex; align-items:center; justify-content:center;
+      padding:calc(18px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));
+      background:
+        linear-gradient(rgba(2,6,23,.38),rgba(2,6,23,.78)),
+        radial-gradient(circle at top,#334155 0%,#0f172a 55%,#020617 100%);
+      background-size:cover; background-position:center;
+    }
+    body.has-photo{
+      background-image:linear-gradient(rgba(2,6,23,.35),rgba(2,6,23,.72)),var(--photo);
+    }
+    .wrap{width:min(920px,100%)}
+    .card{
+      position:relative; overflow:hidden; border:1px solid rgba(255,255,255,.14);
+      background:var(--card); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+      border-radius:28px; padding:28px; box-shadow:0 25px 80px rgba(0,0,0,.45)
+    }
+    .names{text-align:center;font-size:clamp(2rem,8vw,4.8rem);font-weight:800;letter-spacing:-.04em;margin:0}
+    .subtitle{text-align:center;margin:8px 0 0;color:var(--muted);font-size:clamp(1rem,3.6vw,1.25rem)}
+    .countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:28px 0 22px}
+    .unit{padding:18px 8px;border-radius:18px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.09);text-align:center}
+    .num{font-size:clamp(1.7rem,7vw,3.4rem);font-weight:800;line-height:1}
+    .label{font-size:.78rem;text-transform:uppercase;letter-spacing:.13em;color:var(--muted);margin-top:8px}
+    .progress-meta{display:flex;justify-content:space-between;gap:10px;font-size:.88rem;color:var(--muted);margin-bottom:9px}
+    .track{height:14px;border-radius:999px;background:rgba(255,255,255,.12);position:relative}
+    .fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+    .plane{position:absolute;top:50%;left:0;transform:translate(-50%,-58%) rotate(8deg);font-size:26px;transition:left .8s ease}
+    .route{display:flex;justify-content:space-between;margin-top:11px;font-size:.9rem;color:var(--muted)}
+    .message{text-align:center;margin:24px 0 0;font-size:clamp(1.05rem,3.8vw,1.35rem);font-weight:650}
+    .target{text-align:center;color:var(--muted);margin-top:7px;font-size:.93rem}
+    .actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:22px}
+    button,label.btn{border:0;cursor:pointer;padding:11px 15px;border-radius:999px;font-weight:700;color:white;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12)}
+    input[type=file]{display:none}
+    .install{display:none}
+    .hint{text-align:center;margin:16px auto 0;max-width:650px;color:rgba(255,255,255,.62);font-size:.82rem;line-height:1.45}
+    .heart{position:absolute;opacity:.12;font-size:90px;right:-10px;top:-20px;transform:rotate(12deg)}
+    @media(max-width:560px){
+      .card{padding:22px 16px;border-radius:24px}
+      .countdown{gap:7px}.unit{padding:15px 4px}.label{font-size:.66rem;letter-spacing:.08em}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <main class="card">
+      <div class="heart">❤️</div>
+      <h1 class="names">Nick ❤️ Emily</h1>
+      <p class="subtitle">Counting down until we're together again</p>
+
+      <section class="countdown" aria-label="Countdown">
+        <div class="unit"><div class="num" id="days">0</div><div class="label">Days</div></div>
+        <div class="unit"><div class="num" id="hours">00</div><div class="label">Hours</div></div>
+        <div class="unit"><div class="num" id="minutes">00</div><div class="label">Minutes</div></div>
+        <div class="unit"><div class="num" id="seconds">00</div><div class="label">Seconds</div></div>
+      </section>
+
+      <section>
+        <div class="progress-meta"><span>Egypt</span><span id="percent">0% complete</span><span>Home</span></div>
+        <div class="track"><div class="fill" id="fill"></div><div class="plane" id="plane">✈️</div></div>
+        <div class="route"><span>Nick</span><span>Emily ❤️</span></div>
+      </section>
+
+      <p class="message" id="message">Every second is one second closer.</p>
+      <p class="target">Sunday, July 19, 2026 at 9:00 PM Eastern Time</p>
+
+      <div class="actions">
+        <label class="btn" for="photo">📸 Add our photo</label>
+        <input id="photo" type="file" accept="image/*">
+        <button id="removePhoto" type="button">Remove photo</button>
+        <button class="install" id="installBtn" type="button">Add to Home Screen</button>
+      </div>
+
+      <p class="hint">
+        On iPhone: open the hosted page in Safari, tap Share, then “Add to Home Screen.”
+        The selected photo stays saved on that device.
+      </p>
+    </main>
+  </div>
+
+<script>
+const start = new Date("2026-07-14T16:00:00Z").getTime();
+const target = new Date("2026-07-20T01:00:00Z").getTime();
+const $ = id => document.getElementById(id);
+
+function update(){
+  const now = Date.now();
+  let remaining = Math.max(0,target-now);
+
+  const d=Math.floor(remaining/86400000); remaining%=86400000;
+  const h=Math.floor(remaining/3600000); remaining%=3600000;
+  const m=Math.floor(remaining/60000); remaining%=60000;
+  const s=Math.floor(remaining/1000);
+
+  $("days").textContent=d;
+  $("hours").textContent=String(h).padStart(2,"0");
+  $("minutes").textContent=String(m).padStart(2,"0");
+  $("seconds").textContent=String(s).padStart(2,"0");
+
+  const total=target-start;
+  const elapsed=Math.min(Math.max(now-start,0),total);
+  const pct=total>0?(elapsed/total)*100:100;
+  $("fill").style.width=pct+"%";
+  $("plane").style.left=pct+"%";
+  $("percent").textContent=Math.floor(pct)+"% complete";
+
+  if(now>=target) $("message").textContent="You're home — Nick and Emily are together again ❤️";
+  else if(d===0) $("message").textContent="Almost there. Today is the day ❤️";
+  else if(d===1) $("message").textContent="Just one more day ❤️";
+}
+setInterval(update,1000); update();
+
+function applyPhoto(data){
+  document.body.style.setProperty("--photo",`url("${data}")`);
+  document.body.classList.add("has-photo");
+}
+const saved=localStorage.getItem("nickEmilyPhoto");
+if(saved) applyPhoto(saved);
+
+$("photo").addEventListener("change",e=>{
+  const file=e.target.files?.[0]; if(!file) return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    const data=ev.target.result;
+    try{localStorage.setItem("nickEmilyPhoto",data)}catch{}
+    applyPhoto(data);
+  };
+  reader.readAsDataURL(file);
+});
+$("removePhoto").addEventListener("click",()=>{
+  localStorage.removeItem("nickEmilyPhoto");
+  document.body.classList.remove("has-photo");
+  document.body.style.removeProperty("--photo");
+});
+
+let deferredPrompt;
+window.addEventListener("beforeinstallprompt",e=>{
+  e.preventDefault(); deferredPrompt=e; $("installBtn").style.display="inline-block";
+});
+$("installBtn").addEventListener("click",async()=>{
+  if(!deferredPrompt) return;
+  deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt=null;
+  $("installBtn").style.display="none";
+});
+
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js"));
+}
+</script>
+</body>
+</html>
